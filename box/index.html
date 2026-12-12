@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWNYOURWEB BOX</title>
+<meta name="claude:search" content="Sales page for OWNYOURWEB BOX, website kits you pay for once, edit and publish on your own hosting. The first kit, BOX 01 Showcase, is demoed with a fictional coffee brand. It shows the ownyourweb wordmark, the demo video, a before and after slider, what is in the box, how it works, pricing tiers, a custom build service and an FAQ. Calm, airy, premium agency-style landing page with soft glows and a dark mode.">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: calm, confident, premium studio; quiet white space, one glint of gold.
+   IDEA: a kit that turns a text file into a finished brand, so the page shows that turn: dots become a logo, code becomes a site.
+   PICTURE: a wordmark floating in light (a glass ribbon and a pearl), then a before/after slider from content.js to the live site.
+   COLOUR and TYPE: near-white with soft blue, green and gold glows; ink black; gold full stops. Space Grotesk, Instrument Serif italic, Inter.
+   LAYOUT: centred hero, then split rows (headline left, text right) on hairlines, stats band, slider, video, three tinted cards, steps, FAQ, gold CTA. */
+@font-face{font-family:Grotesk;font-weight:500;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grotesk;font-weight:600;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grotesk;font-weight:700;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Serif;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+  /* palette: terracota #C76A3D, chile rojo #7A3E28, olive #7D6B42, sunset #E1CBA2, chocolate #4B2E20,
+     caramel #A67C52, taupe #8B7A6B, dusty blue #6F7D8D, cream #F2E6D1, charcoal #26231F */
+  --bg:light-dark(#F2E6D1,#1C1915);--bg2:light-dark(#EADAC0,#26231F);--card:light-dark(#F8F0E2cc,#2B2621cc);
+  --ink:light-dark(#26231F,#F2E6D1);--soft:light-dark(#5E5045,#C2B29C);--line:light-dark(#D8C5A5,#3B342D);
+  --blue:light-dark(#A2502A,#E0895C);--green:light-dark(#6B5B36,#A8956A);--gold:light-dark(#83603B,#D2A577);--dusty:light-dark(#5C6979,#9AA8B8);--goldBtn:#C76A3D;
+  --glowB:light-dark(#EDC7AE,#4A2618);--glowG:light-dark(#DDD3B6,#2E2A1A);--glowY:light-dark(#E8D2A6,#3D2C1C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Grotesk,Inter,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+.dot{color:var(--gold)}
+em.s{font:italic 400 1.08em/1 Serif,Georgia,serif;color:var(--blue);letter-spacing:0}
+.eye{display:flex;align-items:center;gap:14px;font:500 11px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:22px}
+.eye::before{content:"";width:34px;height:1px;background:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 30px;border-radius:999px;font:600 13px/1 Inter;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s;will-change:transform}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.gold{background:var(--goldBtn);color:#1C1915}
+.btn svg{width:14px;height:14px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,box-shadow .4s}
+nav.on{background:color-mix(in srgb,var(--bg) 95%,transparent);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:84px}
+.logo{font:700 24px/1 Grotesk,sans-serif;letter-spacing:-.04em;text-decoration:none}
+.logo b{color:var(--blue);font-weight:700}
+.links{display:flex;gap:34px;margin-inline:auto}
+.links a{font:500 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--soft);padding:8px 0;border-bottom:1.5px solid transparent}
+.links a.cur{color:var(--ink);border-color:var(--gold)}
+.theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+nav .btn{height:48px;padding:0 24px;font-size:12px}
+
+/* hero */
+#top{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 0 90px}
+.glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--c) 0,color-mix(in srgb,var(--c) 45%,transparent) 55%,transparent 100%)}
+.ribbon{position:absolute;inset:-10% -10%;width:120%;height:120%;pointer-events:none;opacity:.9}
+.orb{position:absolute;right:5%;top:13%;width:clamp(120px,14vw,210px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 30%,#fff 0 12%,#fbf8f0 32%,#efe8d6 62%,#ddd3bb 100%);box-shadow:0 0 60px 20px light-dark(rgba(255,244,214,.75),rgba(240,200,90,.18)),inset -14px -18px 40px rgba(160,140,100,.25);opacity:light-dark(1,.7)}
+.hero{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
+.mark{font:700 clamp(54px,9.6vw,138px)/1 Grotesk,Inter,sans-serif;letter-spacing:-.045em;color:var(--ink);margin:26px 0 34px;white-space:nowrap}
+.mark .b{color:var(--blue)}.mark .g{color:var(--gold)}
+#top h1{font-size:clamp(40px,5.4vw,72px);max-width:16ch}
+.sub{font:italic 22px/1.3 Serif,Georgia,serif;color:var(--soft);margin:22px 0 38px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.scroll{position:absolute;left:max(4vw,18px);bottom:34px;z-index:2;display:flex;gap:12px;align-items:center;font:500 10.5px Inter;letter-spacing:.22em;color:var(--soft)}
+.scroll::before{content:"";width:1px;height:42px;background:var(--blue)}
+
+/* strip + split rows */
+.strip{border-block:1px solid var(--line);background:var(--bg2);padding:34px 0;text-align:center}
+.strip p{margin:0 0 18px;font:500 10.5px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;font:600 clamp(17px,1.7vw,22px)/1.2 Grotesk,sans-serif;letter-spacing:-.02em;color:var(--soft)}
+.chips span{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.chips i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+section.row{padding:clamp(80px,10vw,140px) 0;border-bottom:1px solid var(--line);position:relative}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.split h2{font-size:clamp(34px,4vw,54px)}
+.split .txt{color:var(--soft);font-size:17px;max-width:46ch}
+.split .txt p{margin:0 0 14px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.stat{padding:34px 28px 30px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:600 clamp(44px,5vw,68px)/1 Grotesk,sans-serif;letter-spacing:-.04em}
+.stat b span{color:var(--c)}
+.stat small{display:block;margin-top:12px;font:500 10.5px/1.5 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);max-width:20ch}
+
+/* before / after */
+.ba{position:relative;margin-top:56px;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#1C1915;box-shadow:0 30px 80px -30px rgba(60,30,15,.35);--p:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.code{position:absolute;inset:0;background:#1C1915;color:#E9DCC4;font:clamp(9px,1.05vw,14px)/1.65 Mono,ui-monospace,monospace;padding:clamp(18px,3vw,44px);clip-path:inset(0 calc(100% - var(--p)) 0 0);white-space:pre;overflow:hidden}
+.code .k{color:#E0895C}.code .s{color:#E1CBA2}.code .n{color:#9AA8B8}.code .c{color:#8B7A6B}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:52px;height:52px;border-radius:50%;background:#fff;color:#26231F;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;font-size:18px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input:focus-visible~.knob{outline:3px solid var(--goldBtn);outline-offset:3px}
+.tag{position:absolute;bottom:18px;z-index:1;padding:8px 14px;border-radius:999px;font:500 10.5px/1 Inter;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.tag.l{left:18px;background:rgba(255,255,255,.12);color:#fff}.tag.r{right:18px;background:#7A3E28;color:#F2E6D1}
+
+/* video */
+.vid{margin-top:56px;border-radius:22px;overflow:hidden;background:#1C1915;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(60,30,15,.35)}
+.vid video{width:100%;height:100%;display:block}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:60px}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;padding:30px 28px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--t) 55%,var(--card)));overflow:hidden;display:flex;flex-direction:column}
+.card .num{position:absolute;top:-14px;right:14px;font:700 120px/1 Grotesk,sans-serif;letter-spacing:-.06em;color:var(--t);opacity:.9;pointer-events:none}
+.card .lab{font:600 10.5px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:18px;position:relative}
+.card h3{font-size:28px;margin-bottom:14px;position:relative}
+.card p{color:var(--soft);font-size:15px;margin:0 0 22px;position:relative}
+.card ul{list-style:none;margin:0 0 6px;padding:20px 0 0;border-top:1px solid var(--line);font-size:14px;position:relative}
+.card li{display:flex;gap:10px;align-items:baseline;padding:4px 0}
+.card li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-2px)}
+
+/* steps */
+.steps{margin-top:50px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:90px 1fr 1.2fr;gap:30px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.step span{font:500 14px Mono,monospace;color:var(--blue)}
+.step h3{font-size:24px}
+.step p{margin:0;color:var(--soft)}
+.step code{font:13px Mono,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+
+/* faq */
+.faq{margin-top:50px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:600 20px/1.3 Grotesk,sans-serif;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 Inter;color:var(--soft);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 24px;color:var(--soft);max-width:70ch}
+
+/* cta + footer */
+#get{position:relative;text-align:center;padding:clamp(110px,14vw,180px) 0;overflow:hidden}
+#get .halo{position:absolute;left:50%;top:50%;width:min(900px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--glowY) 0,transparent 62%);pointer-events:none}
+#get h2{font-size:clamp(44px,6vw,84px);position:relative}
+#get p{position:relative;color:var(--soft);font-size:18px;max-width:46ch;margin:22px auto 36px}
+.note{position:relative;font-size:13px;color:var(--soft);margin-top:18px}
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.fg p{color:var(--soft);font-size:14px;max-width:34ch}
+.fg h4{margin:0 0 16px;font:500 10.5px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.fg a{display:block;text-decoration:none;font-size:14px;padding:3px 0}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+
+.logo small{font:600 10px/1 Inter;letter-spacing:.2em;margin-left:8px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;vertical-align:4px;color:var(--soft)}
+.lede{max-width:58ch;color:var(--soft);font-size:16px;margin:-18px auto 34px}
+.textlink{margin-top:22px;font-size:14px;color:var(--soft);text-decoration:none}
+.textlink span{color:var(--ink);font-weight:600;border-bottom:1px solid var(--gold);padding-bottom:2px;margin-left:4px}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:56px;max-width:900px}
+.tier{border:1px solid var(--line);border-radius:22px;padding:34px 32px;background:var(--card);display:flex;flex-direction:column}
+.tier.feat{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--glowY) 70%,var(--card)));border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+.tier .lab{font:600 11px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.tier .amt{font:600 64px/1 Grotesk,sans-serif;letter-spacing:-.04em;margin:18px 0 12px}
+.tier .amt s{font-size:.45em;font-weight:500;opacity:.55;letter-spacing:-.01em;margin-right:.1em;vertical-align:.35em;text-decoration-thickness:2px}
+.tier .sale-note{margin:-4px 0 12px;font-size:13px;font-weight:600;color:var(--blue)}
+.tier p{color:var(--soft);margin:0 0 20px}
+.tier ul{list-style:none;padding:20px 0 0;margin:0 0 28px;border-top:1px solid var(--line);font-size:15px}
+.tier li{display:flex;gap:10px;padding:5px 0}.tier li::before{content:"✓";color:var(--green);font-weight:600}
+.tier .btn{margin-top:auto;justify-content:center}
+#pricing .note{margin-top:22px;text-align:left}
+.custom{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.custom h2{font-size:clamp(34px,4vw,54px)}
+.custom .txt{color:var(--soft);font-size:17px}.custom .txt p{margin:0 0 24px;max-width:46ch}
+#get .ctas{position:relative}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}.custom{grid-template-columns:1fr;align-items:start}}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:900px){
+  .links{display:none}nav .wrap{justify-content:space-between}.logo{margin-right:auto}
+  .split{grid-template-columns:1fr;align-items:start}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cards{grid-template-columns:1fr}
+  .step{grid-template-columns:50px 1fr;gap:6px 16px}.step p{grid-column:2}
+  .fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
+  .orb{right:-30px;top:20%}
+}
+@media(max-width:600px){
+  nav .btn{display:none}
+  .btn{height:52px;padding:0 24px}
+  .ctas .btn{width:100%;justify-content:center}.ctas{width:100%;padding:0 18px}
+  .scroll{display:none}
+  .stat{padding:26px 18px}
+  .ba{aspect-ratio:4/5}.ba img{object-position:22% 50%}
+  .code{font-size:9.5px}
+  .hero .eye{font-size:9.5px;letter-spacing:.14em;gap:8px}.hero .eye::before{width:18px}
+  .orb{width:84px;top:10%;right:-18px}
+}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="OWNYOURWEB BOX home">own<b>your</b>web<span class="dot">.</span><small>BOX</small></a>
+  <div class="links"><a href="#showcase">Showcase</a><a href="#inside">Inside</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <button class="theme" id="theme" aria-label="Switch light or dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+  <a class="btn dark mag" href="#pricing">Get the box <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</div></nav>
+
+<header id="top">
+  <div class="glow" style="width:46vw;height:46vw;left:-12vw;top:-8vw;--c:var(--glowB)"></div>
+  <div class="glow" style="width:36vw;height:36vw;right:-8vw;bottom:-10vw;--c:var(--glowG);opacity:.7"></div>
+  <div class="glow" style="width:24vw;height:24vw;right:18vw;top:24vh;--c:var(--glowY);opacity:.8"></div>
+  <svg class="ribbon" id="ribbon" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#FBF3E6" stop-opacity="0"/><stop offset=".35" stop-color="#FBF3E6"/><stop offset=".6" stop-color="#E8B48F"/><stop offset="1" stop-color="#FBF3E6" stop-opacity="0"/></linearGradient>
+      <linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#F0D8BE" stop-opacity="0"/><stop offset=".5" stop-color="#C76A3D"/><stop offset="1" stop-color="#F6E7D2" stop-opacity="0"/></linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <g>
+      <path d="M-100 640C200 380 520 300 820 470S1350 760 1700 300" fill="none" stroke="url(#rg)" stroke-width="90" opacity=".55" filter="url(#soft)"/>
+      <path d="M-100 660C210 400 520 330 820 490S1350 780 1700 330" fill="none" stroke="url(#rg2)" stroke-width="2" opacity=".8"/>
+      <path d="M-80 380C300 120 720 160 980 360S1420 640 1700 520" fill="none" stroke="url(#rg)" stroke-width="60" opacity=".45" filter="url(#soft)"/>
+      <path d="M-80 400C300 150 720 190 980 380S1420 660 1700 545" fill="none" stroke="url(#rg2)" stroke-width="1.5" opacity=".7"/>
+      <path d="M300 1100C420 700 900 560 1200 640S1500 860 1650 1000" fill="none" stroke="url(#rg)" stroke-width="40" opacity=".35" filter="url(#soft)"/>
+    </g>
+  </svg>
+  <div class="orb" id="orb" aria-hidden="true"></div>
+  <div class="hero">
+    <div class="eye">OWNYOURWEB BOX</div>
+    <div class="mark" role="img" aria-label="ownyourweb"><span>own</span><span class="b">your</span><span>web</span><span class="g">.</span></div>
+    <h1>Your website, in a box<span class="dot">.</span></h1>
+    <p class="sub">Start with a designed site. Put your name on it. Publish it on your terms.</p>
+    <p class="lede">You get the editable website files and a step-by-step launch guide. Pay once for the kit, keep your copy, and choose where it lives. No required website-builder subscription.</p>
+    <div class="ctas">
+      <a class="btn dark mag" href="showcase/">Preview Showcase <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <a class="textlink" href="#custom">Rather have us build it? <span>OwnYourWeb Custom →</span></a>
+  </div>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<div class="strip">
+  <p>What owning it means</p>
+  <div class="chips"><span style="--c:var(--blue)"><i></i>Pay once</span><span style="--c:var(--gold)"><i></i>Editable files</span><span style="--c:var(--green)"><i></i>Mobile-ready</span><span style="--c:var(--dusty)"><i></i>Your hosting account</span><span style="--c:var(--gold)"><i></i>Step-by-step guide</span></div>
+</div>
+
+<section class="row" id="why"><div class="wrap split">
+  <div class="rv"><div class="eye">The problem</div><h2>Most builders rent you your own website<span class="dot">.</span></h2></div>
+  <div class="txt rv"><p>They make it easy to start and hard to leave: a monthly fee, their editor, their hosting, and a site you can't take with you.</p><p>A Box gives you the files instead. Put them on any host, change anything, and keep them for as long as the site lives.</p></div>
+</div></section>
+
+<div class="wrap"><div class="stats" id="stats">
+  <div class="stat" style="--c:var(--blue)"><b><span data-to="1">0</span></b><small>Brand setup file for every word, colour and link</small></div>
+  <div class="stat" style="--c:var(--gold)"><b><span data-to="6">0</span></b><small>Showcase slots for products, services or offers</small></div>
+  <div class="stat" style="--c:var(--green)"><b><span data-to="1">0</span></b><small>Payment for the kit, then it's yours</small></div>
+  <div class="stat" style="--c:var(--dusty)"><b><span data-to="0">0</span></b><small>Required builder subscriptions</small></div>
+</div></div>
+
+<section class="row" id="showcase"><div class="wrap">
+  <div class="split">
+    <div class="rv"><div class="eye">BOX 01 / Showcase</div><h2>A launch site for <em class="s">six things you love</em><span class="dot">.</span></h2></div>
+    <div class="txt rv"><p>A full-screen showcase for creators, founders and small brands. Each item gets its own colour, and switching pours it across the screen. Shown here with GRIND, a fictional coffee bar that you replace with your own brand.</p></div>
+  </div>
+  <div class="vid rv"><video id="vid" src="media/demo.mp4" poster="media/poster.jpg" controls muted playsinline loop preload="none" aria-label="Showcase demo walkthrough"></video></div>
+</div></section>
+
+<section class="row" id="turn"><div class="wrap">
+  <div class="split">
+    <div class="rv"><div class="eye">The transformation</div><h2>From one file to <em class="s">unforgettable</em><span class="dot">.</span></h2></div>
+    <div class="txt rv"><p>Drag the handle. On the left, the brand setup file: your name, logo, colours, copy and links. On the right, the site it becomes.</p></div>
+  </div>
+  <div class="ba rv" id="ba">
+    <img src="media/grind-hero.webp" alt="The finished demo site: a honeycomb latte on a golden background with an options panel">
+    <div class="code" id="code" aria-hidden="true"></div>
+    <span class="tag l">brand-setup.js</span><span class="tag r">The site</span>
+    <div class="bar"></div>
+    <input type="range" min="0" max="100" value="50" id="baR" aria-label="Compare brand setup file and finished site">
+    <div class="knob">↔</div>
+  </div>
+</div></section>
+
+<section class="row" id="inside"><div class="wrap">
+  <div class="split">
+    <div class="rv"><div class="eye">What's in the box</div><h2>The site, the setup, <em class="s">the guide</em><span class="dot">.</span></h2></div>
+    <div class="txt rv"><p>Everything you need to go from download to live, delivered as one ZIP.</p></div>
+  </div>
+  <div class="cards">
+    <article class="card rv" style="--t:var(--glowB);--c:var(--blue)"><div class="num">01</div><div class="lab">The site</div><h3>Designed and mobile-ready</h3><p>The full Showcase site as editable files: slider, item cards, "what's inside" carousel, quote and footer.</p><ul><li>Buy or book link per item</li><li>Works on phones</li><li>No build step or framework</li></ul></article>
+    <article class="card rv" style="--t:var(--glowY);--c:var(--gold)"><div class="num">02</div><div class="lab">The setup</div><h3>Your brand in one file</h3><p>Logo, colours, copy and links live in one clearly labelled file, with the essentials at the top.</p><ul><li>Plain-English comments</li><li>Six item slots</li><li>Works with Claude Code too</li></ul></article>
+    <article class="card rv" style="--t:var(--glowG);--c:var(--green)"><div class="num">03</div><div class="lab">The guide</div><h3>From download to published</h3><p>Step by step: edit, check, then publish on your own hosting account and connect your domain.</p><ul><li>Checklist before launch</li><li>Netlify, Cloudflare Pages, GitHub Pages</li><li>Bonus: launch-video recorder</li></ul></article>
+  </div>
+</div></section>
+
+<section class="row" id="how"><div class="wrap">
+  <div class="split">
+    <div class="rv"><div class="eye">How it works</div><h2>Four steps, one afternoon<span class="dot">.</span></h2></div>
+    <div class="txt rv"><p>No coding. If you use Claude Code, paste the included start prompt and it makes the edits with you.</p></div>
+  </div>
+  <div class="steps">
+    <div class="step rv"><span>01</span><h3>Download the box</h3><p>Unzip it and open the demo in your browser to see what you're working with.</p></div>
+    <div class="step rv"><span>02</span><h3>Fill in the essentials</h3><p>Your name, logo, buttons and links, at the top of <code>brand-setup.js</code>.</p></div>
+    <div class="step rv"><span>03</span><h3>Add your six items</h3><p>Words, prices, colours, photos, and the link each one sells or books through.</p></div>
+    <div class="step rv"><span>04</span><h3>Publish on your account</h3><p>Upload the folder to your own host, connect your domain, and you're live.</p></div>
+  </div>
+</div></section>
+
+<section class="row" id="pricing"><div class="wrap">
+  <div class="split">
+    <div class="rv"><div class="eye">Pricing</div><h2>Pay once. <em class="s">Keep your copy</em><span class="dot">.</span></h2></div>
+    <div class="txt rv"><p>The kit is a one-time purchase. Domain, hosting and any third-party fees are separate and paid to those providers.</p></div>
+  </div>
+  <div class="tiers">
+    <article class="tier rv"><div class="lab">DIY Box</div><div class="amt" data-price="179" data-sale="100"><s>$179</s> $100</div><p class="sale-note">$79 off through December 31</p><p>One kit for one site. You customise it and publish it.</p><ul><li>Showcase site files</li><li>Brand setup file</li><li>Start-to-publish guide</li><li>Launch-video recorder</li></ul><a class="btn dark mag buy" href="https://buy.stripe.com/4gM9AVckv5q9bls9m3ao822" target="_blank" rel="noopener">Get the DIY Box</a></article>
+    <article class="tier feat rv"><div class="lab">Guided Box</div><div class="amt" data-price="299" data-sale="220"><s>$299</s> $220</div><p class="sale-note">$79 off through December 31</p><p>The same kit, plus one 45-minute launch session with us.</p><ul><li>Everything in DIY</li><li>One 45-minute launch session</li><li>No custom design or ongoing support</li></ul><a class="btn gold mag buy" href="https://buy.stripe.com/9B63cxacn8Cl75caq7ao823" target="_blank" rel="noopener">Get the Guided Box</a></article>
+  </div>
+  <p class="note" id="note">Secure checkout by Stripe. One-time payment, no subscription.</p>
+</div></section>
+
+<section class="row" id="custom"><div class="wrap custom rv">
+  <div><div class="eye">OwnYourWeb Custom</div><h2>Rather have us build it<span class="dot">?</span></h2></div>
+  <div class="txt"><p>We design and build your site for you, then hand you the files to own. A separate service, priced per project, from $500.</p><a class="btn ghost mag" href="#custom" id="ask">Ask about Custom</a></div>
+</div></section>
+
+<section class="row" id="faq"><div class="wrap">
+  <div class="split">
+    <div class="rv"><div class="eye">Questions</div><h2>Before you buy<span class="dot">.</span></h2></div>
+    <div class="txt rv"><p>Straight answers, including the limits.</p></div>
+  </div>
+  <div class="faq">
+    <details><summary>Do I need to code?</summary><p>No. Everything you change is in one labelled file, and the guide walks you through it. If you use Claude Code, it can make the edits with you.</p></details>
+    <details><summary>What will I pay after buying?</summary><p>Nothing to us. Your domain (often $10–20 a year) and any hosting plan, payment processor or newsletter tool you choose are billed by those companies. Many static hosts have free plans that suit a site like this.</p></details>
+    <details><summary>Can it take payments or bookings?</summary><p>Yes, through your own links. Each item's button opens a link you set, such as a Stripe Payment Link, Gumroad, Shopify or a booking page.</p></details>
+    <details><summary>Can I use it for a client?</summary><p>One kit covers one website, yours or one client's. Each additional site needs its own kit.</p></details>
+    <details><summary>What happens in the Guided session?</summary><p>A 45-minute call to get your site launched: we go through your setup, answer questions and help you publish. It doesn't include custom design work or ongoing support.</p></details>
+    <details><summary>Is it only for coffee shops?</summary><p>No. Coffee is the demo. Showcase suits anyone with six things to feature: products, services, courses, menu items or offers.</p></details>
+  </div>
+</div></section>
+
+<section id="get">
+  <div class="halo"></div>
+  <h2>Ready to own your web<span class="dot">?</span></h2>
+  <p>Start with a designed site. Put your name on it. Publish it on your terms.</p>
+  <div class="ctas"><a class="btn gold mag" href="#pricing">See pricing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost mag" href="showcase/">Preview Showcase</a></div>
+</section>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="logo" href="#top">own<b>your</b>web<span class="dot">.</span><small>BOX</small></a><p>Your website, in a box. Designed sites you put your name on and publish on your terms.</p></div>
+    <div><h4>Boxes</h4><a href="showcase/">BOX 01 / Showcase</a><a href="#custom">OwnYourWeb Custom</a></div>
+    <div><h4>Info</h4><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  </div>
+  <div class="legal"><span>© 2026 OwnYourWeb</span><span>Own your web.</span></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
+
+/* theme */
+try{const t=localStorage.getItem('sk-theme');if(t)root.dataset.theme=t}catch(e){}
+$('#theme').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('sk-theme',root.dataset.theme)}catch(e){}});
+
+/* nav state */
+const nav=$('#nav');const onScroll=()=>nav.classList.toggle('on',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const links=[...document.querySelectorAll('.links a')];
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['showcase','inside','how','pricing','faq'].forEach(id=>secObs.observe(document.getElementById(id)));
+
+/* reveals */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.classList.contains('cards')||el.classList.contains('step')?(i%4)*90:0)+'ms';rvObs.observe(el)});
+
+/* counters */
+const cntObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cntObs.unobserve(e.target);
+  e.target.querySelectorAll('[data-to]').forEach(n=>{const to=+n.dataset.to;if(RM||!to){n.textContent=to;return}const t0=performance.now();
+    const tick=t=>{const k=Math.min(1,(t-t0)/1400);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}),{threshold:.4});
+cntObs.observe($('#stats'));
+
+/* magnetic buttons */
+
+
+
+/* before / after */
+const L=(c,t)=>`<span class="${c}">${t}</span>`,S_=t=>L('s','"'+t+'"');
+$('#code').innerHTML=[
+ L('c','/* brand-setup.js: the only file you edit */'),
+ L('k','window.SITE')+' = {',
+ '  brand: { name: '+S_('Grind')+', logo: '+S_('img/logo.svg')+' },',
+ '  commerce: { mode: '+S_('links')+' },',
+ '  products: [',
+ '    { word: '+S_('Honey')+', name: '+S_('Honeycomb Latte')+',',
+ '      tagline: '+S_('Golden, slow and soft.')+',',
+ '      price: '+L('n','5.75')+',',
+ '      colors: { bg: '+S_('#dca021')+', ink: '+S_('#2b1a04')+' },',
+ '      link: '+S_('https://buy.stripe.com/…')+',',
+ '      images: { product: '+S_('img/drink-2.webp')+' } },',
+ L('c','    // …five more products'),
+ '  ],',
+ '  footer: { heading: '+S_('Next pour.')+' }',
+ '};'].join('\n');
+const ba=$('#ba'),baR=$('#baR');baR.addEventListener('input',()=>ba.style.setProperty('--p',baR.value+'%'));
+
+/* video: play when on screen */
+const vid=$('#vid');
+if(!RM){const vObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){vid.preload='auto';vid.play().catch(()=>{})}else vid.pause()},{threshold:.5});vObs.observe(vid)}
+
+/* sample checkout */
+/* checkout and contact links: set these when they exist */
+// Year-end sale: $79 off both boxes until 2027-01-01 00:00 ET, then regular prices ($179 DIY, $299 Guided).
+{if(Date.now()>=Date.parse('2027-01-01T00:00:00-05:00')){document.querySelectorAll('.tier .amt[data-price]').forEach(a=>{a.textContent='$'+a.dataset.price});document.querySelectorAll('.tier .sale-note').forEach(n=>n.remove())}}
+const LINKS={diy:'https://buy.stripe.com/4gM9AVckv5q9bls9m3ao822',guided:'https://buy.stripe.com/9B63cxacn8Cl75caq7ao823',custom:''};
+document.querySelectorAll('.buy').forEach((b,i)=>{const u=i?LINKS.guided:LINKS.diy;if(u){b.href=u;b.target='_blank';b.rel='noopener'}else b.addEventListener('click',e=>{e.preventDefault();$('#note').textContent='Checkout opens at launch. This page is a preview.'})});
+{const a=$('#ask');if(LINKS.custom){a.href=LINKS.custom}else a.addEventListener('click',e=>{e.preventDefault();a.textContent='Contact link coming soon'})}
+}
+</script>
+</body>
+</html>
