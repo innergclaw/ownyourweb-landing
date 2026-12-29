@@ -314,6 +314,7 @@ h1 {
 }
 
 .form-card input,
+.form-card select,
 .form-card textarea {
   border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 12px;
