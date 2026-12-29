@@ -311,8 +311,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30p
     <div class="txt rv"><p>The kit is a one-time purchase. Domain, hosting and any third-party fees are separate and paid to those providers.</p></div>
   </div>
   <div class="tiers">
-    <article class="tier rv"><div class="lab">DIY Box</div><div class="amt" data-price="179" data-sale="100"><s>$179</s> $100</div><p class="sale-note">$79 off through December 31</p><p>One kit for one site. You customise it and publish it.</p><ul><li>Showcase site files</li><li>Brand setup file</li><li>Start-to-publish guide</li><li>Launch-video recorder</li></ul><a class="btn dark mag buy" href="https://buy.stripe.com/4gM9AVckv5q9bls9m3ao822" target="_blank" rel="noopener">Get the DIY Box</a></article>
-    <article class="tier feat rv"><div class="lab">Guided Box</div><div class="amt" data-price="299" data-sale="220"><s>$299</s> $220</div><p class="sale-note">$79 off through December 31</p><p>The same kit, plus one 45-minute launch session with us.</p><ul><li>Everything in DIY</li><li>One 45-minute launch session</li><li>No custom design or ongoing support</li></ul><a class="btn gold mag buy" href="https://buy.stripe.com/9B63cxacn8Cl75caq7ao823" target="_blank" rel="noopener">Get the Guided Box</a></article>
+    <article class="tier rv"><div class="lab">DIY Box</div><div class="amt">$199</div><p>One kit for one site. You customise it and publish it.</p><ul><li>Showcase site files</li><li>Brand setup file</li><li>Start-to-publish guide</li><li>Launch-video recorder</li></ul><a class="btn dark mag buy" href="https://buy.stripe.com/fZu9AV2JVg4N89g41Jao824" target="_blank" rel="noopener">Get the DIY Box</a></article>
+    <article class="tier feat rv"><div class="lab">Guided Box</div><div class="amt">$299</div><p>The same kit, plus one 45-minute launch session with us.</p><ul><li>Everything in DIY</li><li>One 45-minute launch session</li><li>No custom design or ongoing support</li></ul><a class="btn gold mag buy" href="https://buy.stripe.com/dRm6oJesD05P89g9m3ao825" target="_blank" rel="noopener">Get the Guided Box</a></article>
   </div>
   <p class="note" id="note">Secure checkout by Stripe. One-time payment, no subscription.</p>
 </div></section>
@@ -408,9 +408,7 @@ if(!RM){const vObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){vid.pr
 
 /* sample checkout */
 /* checkout and contact links: set these when they exist */
-// Year-end sale: $79 off both boxes until 2027-01-01 00:00 ET, then regular prices ($179 DIY, $299 Guided).
-{if(Date.now()>=Date.parse('2027-01-01T00:00:00-05:00')){document.querySelectorAll('.tier .amt[data-price]').forEach(a=>{a.textContent='$'+a.dataset.price});document.querySelectorAll('.tier .sale-note').forEach(n=>n.remove())}}
-const LINKS={diy:'https://buy.stripe.com/4gM9AVckv5q9bls9m3ao822',guided:'https://buy.stripe.com/9B63cxacn8Cl75caq7ao823',custom:''};
+const LINKS={diy:'https://buy.stripe.com/fZu9AV2JVg4N89g41Jao824',guided:'https://buy.stripe.com/dRm6oJesD05P89g9m3ao825',custom:''};
 document.querySelectorAll('.buy').forEach((b,i)=>{const u=i?LINKS.guided:LINKS.diy;if(u){b.href=u;b.target='_blank';b.rel='noopener'}else b.addEventListener('click',e=>{e.preventDefault();$('#note').textContent='Checkout opens at launch. This page is a preview.'})});
 {const a=$('#ask');if(LINKS.custom){a.href=LINKS.custom}else a.addEventListener('click',e=>{e.preventDefault();a.textContent='Contact link coming soon'})}
 }
