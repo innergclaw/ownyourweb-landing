@@ -1138,6 +1138,19 @@
       text-transform: uppercase;
     }
 
+    .logo-door {
+      margin: 8px 0 0;
+      color: rgba(255,255,255,.86);
+      font-size: .84rem;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+
+    .logo-door a {
+      color: var(--lime);
+      font-weight: 950;
+    }
+
     .optional {
       color: var(--lime);
       font-size: .68rem;
@@ -1146,6 +1159,7 @@
     }
 
     input,
+    select,
     textarea {
       width: 100%;
       border: 3px solid var(--line);
@@ -1165,6 +1179,7 @@
     }
 
     input:focus,
+    select:focus,
     textarea:focus {
       box-shadow: 0 0 0 4px var(--lime);
     }
@@ -1718,15 +1733,16 @@
       <section class="section" id="shopnasgraphics">
         <div class="wrap shopnas-panel">
           <div class="shopnas-copy">
-            <div class="eyebrow">Make the first impression match the system</div>
-            <h2>Need customers to trust the brand before they click?</h2>
-            <p>SHOPNASGFX creates the logo, visual identity, and promotional assets that make your business easier to recognize and take seriously.</p>
-            <p>Bring the idea, name, industry, colors, and references. SHOPNASGFX prepares the brand for your website, offer page, flyer, and social campaign.</p>
+            <div class="eyebrow">Before we build</div>
+            <h2>Is your logo ready for the web?</h2>
+            <p>Your site gets built around your brand, so the logo comes first. If yours is missing, blurry or only lives in a screenshot, start with a logo package.</p>
+            <p>SHOPNASGFX logo packages come with production-ready files and a logo reveal video. Then we build the site around the finished brand.</p>
             <div class="shopnas-actions">
-              <a class="btn primary" href="https://shopnasgfx.com/" target="_blank" rel="noopener">Build My Brand</a>
-              <a class="btn secondary" href="https://shopnasgfx.com/#quote" target="_blank" rel="noopener">Request A Design Quote</a>
+              <a class="btn primary" href="https://shopnasgfx.com/#services" target="_blank" rel="noopener">See Logo Packages</a>
+              <a class="btn secondary" href="#start">My Logo Is Ready</a>
             </div>
           </div>
+
           <aside class="shopnas-card" aria-label="SHOPNASGFX brand preview">
             <div class="shopnas-card-top">
               <small>Logo • Brand • Visuals</small>
@@ -1835,6 +1851,16 @@
                   <input id="website" type="text" name="current_website" placeholder="Leave blank if you do not have one">
                 </div>
                 <div class="form-group">
+                  <label for="logoReady">Is your logo ready for the web?</label>
+                  <select id="logoReady" name="logo_ready" required>
+                    <option value="">Choose one</option>
+                    <option>Yes, I have clean files</option>
+                    <option>I have one, but it needs work</option>
+                    <option>Not yet</option>
+                  </select>
+                  <p class="logo-door" id="logoDoor" hidden>Good to know. You can start with a logo package from SHOPNASGFX first, and we build the site around it. <a href="https://shopnasgfx.com/#services" target="_blank" rel="noopener">See logo packages</a></p>
+                </div>
+                <div class="form-group">
                   <label for="message">Project Notes</label>
                   <textarea id="message" name="request" placeholder="What are you building? What do you need this site to do?"></textarea>
                 </div>
@@ -1912,6 +1938,14 @@
     const INTAKE_ENDPOINT = window.OWNYOURWEB_INTAKE_ENDPOINT || '';
     const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwvylgop';
 
+    const logoReady = document.getElementById('logoReady');
+    const logoDoor = document.getElementById('logoDoor');
+    if (logoReady && logoDoor) {
+      logoReady.addEventListener('change', () => {
+        logoDoor.hidden = !logoReady.value || logoReady.value.startsWith('Yes');
+      });
+    }
+
     if (leadForm) {
       leadForm.addEventListener('submit', async function(event) {
         event.preventDefault();
@@ -1934,6 +1968,7 @@
           request: formData.request || '',
           assets: [
             formData.current_website ? `Current website: ${formData.current_website}` : '',
+            formData.logo_ready ? `Logo ready for the web: ${formData.logo_ready}` : '',
             'Submitted from ownyourweb.xyz main site form'
           ].filter(Boolean).join('\n')
         };
@@ -1957,6 +1992,7 @@
           messageTitle.textContent = 'Submitted';
           messageText.textContent = 'Thank you. We got your request and will reach out with your next step.';
           leadForm.reset();
+          if (logoDoor) logoDoor.hidden = true;
           document.dispatchEvent(new CustomEvent('cuelume:success'));
         } catch (error) {
           submitBtn.disabled = false;

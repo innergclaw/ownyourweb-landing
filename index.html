@@ -121,6 +121,20 @@ section.row{padding:clamp(80px,10vw,140px) 0;border-bottom:1px solid var(--line)
 .card li{display:flex;gap:10px;align-items:baseline;padding:4px 0}
 .card li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-2px)}
 
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:60px}
+.shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none;transition:transform .3s}
+.shot:hover{transform:translateY(-4px)}
+.shot .pic{aspect-ratio:16/10;background:#1C1915;display:grid;place-items:center;overflow:hidden}
+.shot .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .pic.logo{background:#F4F1EA}.shot .pic.logo img{width:46%;height:auto;object-fit:contain}
+.shot .meta{padding:24px 26px 26px}
+.shot .lab{font:600 10.5px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.shot h3{font-size:24px;margin-bottom:8px}
+.shot p{margin:0;color:var(--soft);font-size:15px}
+.shot .go{display:inline-block;margin-top:16px;font:600 13px/1 Inter;color:var(--blue)}
+@media(max-width:900px){.work{grid-template-columns:1fr}}
+
 /* steps */
 .steps{margin-top:50px;border-top:1px solid var(--line)}
 .step{display:grid;grid-template-columns:90px 1fr 1.2fr;gap:30px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -202,7 +216,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30p
 <body>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="OWNYOURWEB BOX home">own<b>your</b>web<span class="dot">.</span><small>BOX</small></a>
-  <div class="links"><a href="#showcase">Showcase</a><a href="#inside">Inside</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#showcase">Showcase</a><a href="#inside">Inside</a><a href="#work">Work</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
   <button class="theme" id="theme" aria-label="Switch light or dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
   <a class="btn dark mag" href="#pricing">Get the box <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 </div></nav>
@@ -292,6 +306,17 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30p
   </div>
 </div></section>
 
+<section class="row" id="work"><div class="wrap">
+  <div class="split">
+    <div class="rv"><div class="eye">Recent work</div><h2>Concept builds from <em class="s">OwnYourWeb Custom</em><span class="dot">.</span></h2></div>
+    <div class="txt rv"><p>Two recent concept sites, designed to show local businesses what their next website could look like.</p></div>
+  </div>
+  <div class="work">
+    <a class="shot rv" href="https://innergclaw.github.io/ownyourweb-demos/demos/first-impression-transport/" target="_blank" rel="noopener"><div class="pic"><img src="box/media/work/first-impression.jpg" alt="First Impression Transport concept site hero with a car-hauler truck" loading="lazy"></div><div class="meta"><div class="lab">Concept redesign</div><h3>First Impression Transport</h3><p>Auto transport, Chester PA. A quote-first site built around one clear next step.</p><span class="go">View the concept →</span></div></a>
+    <a class="shot rv" href="https://innergclaw.github.io/ownyourweb-demos/demos/watsons-cleaning-company/" target="_blank" rel="noopener"><div class="pic logo"><img src="box/media/work/watsons-logo.png" alt="Watson's Cleaning Company logo" loading="lazy"></div><div class="meta"><div class="lab">Concept design</div><h3>Watson's Cleaning Company</h3><p>A first website for a local cleaning business, built to turn calls into booked cleans.</p><span class="go">View the concept →</span></div></a>
+  </div>
+</div></section>
+
 <section class="row" id="how"><div class="wrap">
   <div class="split">
     <div class="rv"><div class="eye">How it works</div><h2>Four steps, one afternoon<span class="dot">.</span></h2></div>
@@ -303,6 +328,11 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:70px 0 30p
     <div class="step rv"><span>03</span><h3>Add your six items</h3><p>Words, prices, colours, photos, and the link each one sells or books through.</p></div>
     <div class="step rv"><span>04</span><h3>Publish on your account</h3><p>Upload the folder to your own host, connect your domain, and you're live.</p></div>
   </div>
+</div></section>
+
+<section class="row" id="logo-door"><div class="wrap custom rv">
+  <div><div class="eye">Before step 02</div><h2>Is your logo ready for the web<span class="dot">?</span></h2></div>
+  <div class="txt"><p>Step 02 asks for your logo. If you don't have a clean file yet, start with a logo package from SHOPNASGFX. Each one comes with production-ready files and a logo reveal video.</p><a class="btn ghost mag" href="https://shopnasgfx.com/#services" target="_blank" rel="noopener">See logo packages</a></div>
 </div></section>
 
 <section class="row" id="pricing"><div class="wrap">
